@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso: Conceptos Generales UCI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.min.css">
+<style>
+:root {
+--primary: #E65100;
+--primary-light: #FFF3E0;
+--primary-mid: #FFCC80;
+--primary-dark: #BF360C;
+--text: #212121;
+--text-light: #555;
+--bg: #FAFAFA;
+--card-bg: #FFFFFF;
+--border: #E0E0E0;
+--success: #2E7D32;
+--success-bg: #E8F5E9;
+--error: #C62828;
+--error-bg: #FFEBEE;
+--accent: #1565C0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+background: var(--bg);
+color: var(--text);
+line-height: 1.7;
+font-weight: 500;
+}
+
+.progress-container {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 8px;
+background: #E0E0E0;
+z-index: 1000;
+}
+
+.progress-bar {
+height: 100%;
+background: linear-gradient(90deg, var(--primary-light), var(--primary), var(--primary-dark));
+transition: width 0.5s ease;
+width: 0%;
+border-radius: 0 4px 4px 0;
+}
+
+.header {
+position: fixed;
+top: 8px;
+left: 0;
+width: 100%;
+background: rgba(255,255,255,0.97);
+backdrop-filter: blur(10px);
+box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+z-index: 999;
+padding: 12px 0;
+}
+
+.header-inner {
+max-width: 1100px;
+margin: 0 auto;
+padding: 0 24px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.header h1 {
+font-size: 1.25rem;
+font-weight: 800;
+color: var(--primary-dark);
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.header h1 .icon { font-size: 1.5rem; }
+
+.progress-text {
+font-size: 0.85rem;
+color: var(--text-light);
+font-weight: 600;
+}
+
+.sidebar {
+position: fixed;
+top: 72px;
+left: 0;
+width: 260px;
+height: calc(100vh - 72px);
+background: var(--card-bg);
+border-right: 1px solid var(--border);
+overflow-y: auto;
+z-index: 998;
+padding: 20px 0;
+}
+
+.sidebar-title {
+font-size: 0.75rem;
+text-transform: uppercase;
+letter-spacing: 1.5px;
+color: var(--text-light);
+padding: 0 20px 12px;
+font-weight: 700;
+}
+
+.nav-item {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 12px 20px;
+cursor: pointer;
+transition: all 0.2s;
+border-left: 4px solid transparent;
+font-weight: 600;
+font-size: 0.9rem;
+color: var(--text-light);
+}
+
+.nav-item:hover {
+background: var(--primary-light);
+color: var(--primary-dark);
+}
+
+.nav-item.active {
+background: var(--primary-light);
+border-left-color: var(--primary);
+color: var(--primary-dark);
+}
+
+.nav-item .nav-icon { font-size: 1.1rem; }
+
+.main-content {
+margin-left: 260px;
+margin-top: 72px;
+min-height: calc(100vh - 72px);
+padding: 40px;
+}
+
+.module-section {
+display: none;
+max-width: 900px;
+margin: 0 auto;
+animation: fadeIn 0.5s ease;
+}
+
+.module-section.active { display: block; }
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.module-header {
+background: linear-gradient(135deg, var(--primary-light), #FFE0B2);
+border-radius: 16px;
+padding: 32px;
+margin-bottom: 32px;
+border: 2px solid var(--primary-mid);
+}
+
+.module-header h2 {
+font-size: 1.8rem;
+font-weight: 900;
+color: var(--primary-dark);
+margin-bottom: 8px;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.module-header p {
+font-size: 1.05rem;
+color: var(--primary-dark);
+font-weight: 600;
+}
+
+.content-card {
+background: var(--card-bg);
+border-radius: 12px;
+padding: 28px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+border: 1px solid var(--border);
+}
+
+.content-card h3 {
+font-size: 1.3rem;
+font-weight: 800;
+color: var(--primary);
+margin-bottom: 16px;
+padding-bottom: 8px;
+border-bottom: 2px solid var(--primary-light);
+}
+
+.content-card p {
+font-weight: 600;
+margin-bottom: 12px;
+}
+
+.content-card strong {
+font-weight: 800;
+color: var(--text);
+}
+
+.highlight-box {
+background: linear-gradient(135deg, var(--primary-light), #FFE8D6);
+border-left: 5px solid var(--primary);
+border-radius: 8px;
+padding: 20px;
+margin: 20px 0;
+}
+
+.highlight-box p { font-weight: 600; }
+
+.highlight-box strong { font-weight: 800; color: var(--primary-dark); }
+
+ul, ol {
+padding-left: 24px;
+margin: 12px 0;
+}
+
+li {
+margin-bottom: 8px;
+font-weight: 600;
+}
+
+.table-container {
+overflow-x: auto;
+margin: 20px 0;
+border-radius: 8px;
+border: 1px solid var(--border);
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-weight: 600;
+}
+
+th {
+background: var(--primary);
+color: white;
+padding: 14px 16px;
+text-align: left;
+font-weight: 700;
+font-size: 0.9rem;
+}
+
+td {
+padding: 12px 16px;
+border-bottom: 1px solid var(--border);
+}
+
+tr:nth-child(even) { background: var(--primary-light); }
+tr:hover { background: #FFE8D6; }
+
+.glossary-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 16px;
+margin-top: 16px;
+}
+
+.glossary-item {
+background: var(--primary-light);
+border-radius: 10px;
+padding: 18px;
+border: 1px solid var(--primary-mid);
+}
+
+.glossary-item .term {
+font-weight: 800;
+color: var(--primary-dark);
+font-size: 1rem;
+margin-bottom: 6px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.glossary-item .def {
+font-size: 0.9rem;
+color: var(--text);
+font-weight: 600;
+}
+
+.nav-buttons {
+display: flex;
+justify-content: space-between;
+margin-top: 40px;
+gap: 16px;
+}
+
+.btn {
+padding: 14px 28px;
+border-radius: 10px;
+font-weight: 700;
+font-size: 1rem;
+cursor: pointer;
+transition: all 0.3s;
+border: none;
+display: flex;
+align-items: center;
+gap: 8px;
+font-family: inherit;
+}
+
+.btn-primary {
+background: var(--primary);
+color: white;
+}
+
+.btn-primary:hover {
+background: var(--primary-dark);
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(230, 81, 0, 0.3);
+}
+
+.btn-secondary {
+background: var(--primary-light);
+color: var(--primary-dark);
+border: 2px solid var(--primary-mid);
+}
+
+.btn-secondary:hover {
+background: #FFE0B2;
+}
+
+.btn-start {
+background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+color: white;
+padding: 16px 32px;
+font-size: 1.1rem;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-weight: 800;
+font-family: inherit;
+transition: all 0.3s;
+}
+
+.btn-start:hover {
+transform: translateY(-3px);
+box-shadow: 0 6px 20px rgba(230, 81, 0, 0.4);
+}
+
+/* Quiz Styles */
+.quiz-container {
+max-width: 800px;
+margin: 0 auto;
+}
+
+.quiz-header {
+text-align: center;
+padding: 40px 20px;
+background: linear-gradient(135deg, var(--primary-light), #FFE0B2);
+border-radius: 16px;
+margin-bottom: 32px;
+border: 2px solid var(--primary-mid);
+}
+
+.quiz-header h2 {
+font-size: 2rem;
+font-weight: 900;
+color: var(--primary-dark);
+margin-bottom: 8px;
+}
+
+.quiz-header p {
+font-weight: 600;
+color: var(--text-light);
+}
+
+.question-card {
+background: var(--card-bg);
+border-radius: 12px;
+padding: 28px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+border: 1px solid var(--border);
+transition: all 0.3s;
+}
+
+.question-number {
+display: inline-block;
+background: var(--primary);
+color: white;
+padding: 6px 14px;
+border-radius: 20px;
+font-size: 0.85rem;
+font-weight: 700;
+margin-bottom: 16px;
+}
+
+.question-text {
+font-size: 1.15rem;
+font-weight: 700;
+margin-bottom: 20px;
+line-height: 1.6;
+}
+
+.options-list {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.option-btn {
+padding: 14px 20px;
+border: 2px solid var(--border);
+border-radius: 10px;
+background: white;
+cursor: pointer;
+transition: all 0.2s;
+text-align: left;
+font-weight: 600;
+font-size: 1rem;
+font-family: inherit;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.option-btn:hover:not(.disabled) {
+border-color: var(--primary-mid);
+background: var(--primary-light);
+}
+
+.option-letter {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 32px;
+height: 32px;
+border-radius: 50%;
+background: var(--primary-light);
+font-weight: 800;
+color: var(--primary);
+font-size: 0.9rem;
+flex-shrink: 0;
+}
+
+.option-btn.selected-correct {
+border-color: var(--success);
+background: var(--success-bg);
+}
+
+.option-btn.selected-correct .option-letter {
+background: var(--success);
+color: white;
+}
+
+.option-btn.selected-wrong {
+border-color: var(--error);
+background: var(--error-bg);
+}
+
+.option-btn.selected-wrong .option-letter {
+background: var(--error);
+color: white;
+}
+
+.option-btn.show-correct {
+border-color: var(--success);
+background: var(--success-bg);
+}
+
+.option-btn.show-correct .option-letter {
+background: var(--success);
+color: white;
+}
+
+.option-btn.disabled {
+cursor: default;
+opacity: 0.7;
+}
+
+.feedback {
+margin-top: 16px;
+padding: 16px;
+border-radius: 10px;
+font-weight: 700;
+display: none;
+}
+
+.feedback.correct {
+background: var(--success-bg);
+color: var(--success);
+border: 1px solid var(--success);
+display: block;
+}
+
+.feedback.wrong {
+background: var(--error-bg);
+color: var(--error);
+border: 1px solid var(--error);
+display: block;
+}
+
+.quiz-results {
+text-align: center;
+padding: 40px;
+background: var(--card-bg);
+border-radius: 16px;
+box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.score-circle {
+width: 160px;
+height: 160px;
+border-radius: 50%;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+margin: 24px auto;
+font-weight: 900;
+}
+
+.score-circle.high {
+background: var(--success-bg);
+border: 4px solid var(--success);
+color: var(--success);
+}
+
+.score-circle.medium {
+background: var(--primary-light);
+border: 4px solid var(--primary);
+color: var(--primary);
+}
+
+.score-circle.low {
+background: var(--error-bg);
+border: 4px solid var(--error);
+color: var(--error);
+}
+
+.score-number { font-size: 3rem; line-height: 1; }
+.score-label { font-size: 0.9rem; font-weight: 700; }
+
+.welcome-section {
+text-align: center;
+padding: 60px 40px;
+}
+
+.welcome-section .icon-big {
+font-size: 4rem;
+margin-bottom: 16px;
+}
+
+.welcome-section h2 {
+font-size: 2.2rem;
+font-weight: 900;
+color: var(--primary-dark);
+margin-bottom: 16px;
+}
+
+.welcome-section p {
+font-weight: 600;
+color: var(--text-light);
+max-width: 600px;
+margin: 0 auto 32px;
+line-height: 1.8;
+}
+
+.module-list-preview {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+gap: 16px;
+margin: 32px 0;
+text-align: left;
+}
+
+.module-preview-card {
+background: var(--primary-light);
+border-radius: 10px;
+padding: 20px;
+border: 1px solid var(--primary-mid);
+transition: all 0.3s;
+}
+
+.module-preview-card:hover {
+transform: translateY(-3px);
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.module-preview-card .mod-icon { font-size: 2rem; margin-bottom: 8px; }
+.module-preview-card .mod-title { font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+.module-preview-card .mod-desc { font-size: 0.85rem; color: var(--text-light); }
+
+@media (max-width: 900px) {
+.sidebar { display: none; }
+.main-content { margin-left: 0; padding: 20px; }
+.mobile-menu-btn { display: block !important; }
+}
+
+.mobile-menu-btn {
+display: none;
+background: none;
+border: none;
+font-size: 1.5rem;
+cursor: pointer;
+color: var(--primary-dark);
+}
+
+@media print {
+.sidebar, .header, .progress-container, .nav-buttons { display: none !important; }
+.main-content { margin: 0; }
+.module-section { display: block !important; page-break-after: always; }
+}
+
+.info-callout {
+display: flex;
+gap: 12px;
+align-items: flex-start;
+background: #E3F2FD;
+border-left: 5px solid var(--accent);
+border-radius: 8px;
+padding: 16px;
+margin: 16px 0;
+}
+
+.info-callout .ic-icon { font-size: 1.3rem; flex-shrink: 0; }
+.info-callout p { font-weight: 600; margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="progress-container">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<header class="header">
+<div class="header-inner">
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+<h1><span class="icon">🏥</span> Curso: Conceptos Generales UCI</h1>
+<span class="progress-text" id="progressText">Inicio</span>
+</div>
+</header>
+
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-title">Contenido del Curso</div>
+<div class="nav-item active" onclick="showSection('welcome')">
+<span class="nav-icon">👋</span> Bienvenida
+</div>
+<div class="nav-item" onclick="showSection('mod1')">
+<span class="nav-icon">📋</span> Módulo 1
+</div>
+<div class="nav-item" onclick="showSection('mod2')">
+<span class="nav-icon">📜</span> Módulo 2
+</div>
+<div class="nav-item" onclick="showSection('mod3')">
+<span class="nav-icon">🏗️</span> Módulo 3
+</div>
+<div class="nav-item" onclick="showSection('mod4')">
+<span class="nav-icon">👤</span> Módulo 4
+</div>
+<div class="nav-item" onclick="showSection('mod5')">
+<span class="nav-icon">💉</span> Módulo 5
+</div>
+<div class="nav-item" onclick="showSection('quiz')">
+<span class="nav-icon">📝</span> Autoevaluación
+</div>
+</nav>
+
+<main class="main-content">
+
+<!-- WELCOME -->
+<section class="module-section active" id="welcome">
+<div class="welcome-section">
+<div class="icon-big">🩺</div>
+<h2>Un Análisis Integral de las Unidades de Cuidados Intensivos</h2>
+<p>Este curso abarca desde los orígenes históricos de la UCI hasta la gestión de recursos humanos, pasando por la clasificación de unidades, los criterios de ingreso y los ratios de atención de enfermería.</p>
+<div class="module-list-preview">
+<div class="module-preview-card">
+<div class="mod-icon">📋</div>
+<div class="mod-title">Módulo 1</div>
+<div class="mod-desc">Introducción y delimitación de conceptos: urgencia vs. emergencia</div>
+</div>
+<div class="module-preview-card">
+<div class="mod-icon">📜</div>
+<div class="mod-title">Módulo 2</div>
+<div class="mod-desc">Origen y evolución histórica de los cuidados intensivos</div>
+</div>
+<div class="module-preview-card">
+<div class="mod-icon">🏗️</div>
+<div class="mod-title">Módulo 3</div>
+<div class="mod-desc">Clasificación y tipos de unidades de cuidados intensivos</div>
+</div>
+<div class="module-preview-card">
+<div class="mod-icon">👤</div>
+<div class="mod-title">Módulo 4</div>
+<div class="mod-desc">Criterios funcionales, perfil del paciente crítico y criterios de ingreso</div>
+</div>
+<div class="module-preview-card">
+<div class="mod-icon">💉</div>
+<div class="mod-title">Módulo 5</div>
+<div class="mod-desc">Niveles de atención y ratio enfermera/paciente</div>
+</div>
+</div>
+<button class="btn-start" onclick="showSection('mod1')">Comenzar el Curso →</button>
+</div>
+</section>
+
+<!-- MODULE 1 -->
+<section class="module-section" id="mod1">
+<div class="module-header">
+<h2><span>📋</span> Módulo 1: Introducción y Delimitación de Conceptos</h2>
+<p>Comprendiendo las bases: urgencia, emergencia y triaje en la UCI</p>
+</div>
+
+<div class="content-card">
+<h3>La UCI: Epicentro de la Atención Médica de Alta Complejidad</h3>
+<p>La <strong>Unidad de Cuidados Intensivos (UCI)</strong> representa el espacio clínico más especializado dentro de los hospitales modernos. Es un entorno diseñado para la <strong>vigilancia y el tratamiento continuo</strong> de pacientes en estado crítico, cuyas condiciones de salud amenazan de forma inminente la vida o la función de los órganos vitales.</p>
+<p>Su evolución ha sido un proceso dinámico, transformándose desde un simple espacio de observación postquirúrgica hasta una <strong>disciplina médica formal</strong> y una estructura hospitalaria autónoma y multifuncional.</p>
+</div>
+
+<div class="content-card">
+<h3>Delimitación de Conceptos: Urgencia vs. Emergencia</h3>
+<p>En el ámbito clínico, la terminología utilizada para describir las situaciones de salud es <strong>fundamental para la correcta toma de decisiones</strong> y la gestión de recursos. Los términos "urgencia" y "emergencia" poseen significados clínicos y logísticos profundamente diferentes que constituyen la base de la priorización de la atención médica, un proceso conocido como <strong>triaje</strong>.</p>
+
+<div class="highlight-box">
+<p><strong>EMERGENCIA:</strong> Situación que pone en <strong>riesgo inmediato la vida</strong> de una persona o la función vital de un órgano. Requiere atención médica <strong>inmediata e inaplazable</strong> para evitar la muerte, un daño irreversible o complicaciones graves. Es un concepto <strong>OBJETIVO</strong>, que requiere la opinión y conocimiento de personal sanitario cualificado.</p>
+</div>
+
+<p><strong>Ejemplos clásicos de emergencia:</strong> ataque al corazón (infarto agudo de miocardio), accidente de tránsito grave, paro cardíaco reanimado, casos de asfixia o grandes quemaduras.</p>
+
+<div class="highlight-box">
+<p><strong>URGENCIA:</strong> Condición que requiere atención médica rápida, pero <strong>no presenta un peligro inminente para la vida</strong> del paciente. Según la OMS: "aparición fortuita o inesperada de un problema de salud de causa diversa y gravedad variable, que genera una consciencia o necesidad inminente de atención". Debe ser atendida generalmente dentro de <strong>24 a 48 horas</strong>. Es un concepto <strong>SUBJETIVO</strong>, en el que la persona afectada opina sobre la necesidad de atención sanitaria.</p>
+</div>
+
+<p><strong>Ejemplos de urgencia:</strong> lesiones o cortaduras leves, dolores de garganta u oídos, fiebre alta en niños o una crisis de asma moderada.</p>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Riesgo Vital</th>
+<th>Tiempo de Atención</th>
+<th>Ejemplos Clínicos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Emergencia</strong></td>
+<td>Inminente</td>
+<td>Inmediato e inaplazable</td>
+<td>Infarto agudo, accidente grave, paro cardíaco, asfixia, quemaduras graves</td>
+</tr>
+<tr>
+<td><strong>Urgencia</strong></td>
+<td>No inminente</td>
+<td>24-48 horas</td>
+<td>Torceduras, sinusitis, fiebre alta en niños, asma leve</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>La distinción entre ambos conceptos es la <strong>piedra angular de la gestión de la atención sanitaria</strong>. Permite que los equipos médicos prioricen y asignen recursos limitados de manera eficaz. La clasificación de los pacientes no es un simple acto semántico, sino un <strong>proceso de ética distributiva</strong>, que busca optimizar los resultados positivos al garantizar que los recursos más intensivos se destinen a los pacientes que más los necesitan.</p>
+</div>
+
+<div class="content-card">
+<h3>📖 Glosario del Módulo 1</h3>
+<div class="glossary-grid">
+<div class="glossary-item">
+<div class="term">🏥 UCI</div>
+<div class="def">Unidad de Cuidados Intensivos: espacio hospitalario especializado para la vigilancia y tratamiento continuo de pacientes en estado crítico.</div>
+</div>
+<div class="glossary-item">
+<div class="term">⚠️ Emergencia</div>
+<div class="def">Situación que pone en riesgo inmediato la vida. Requiere atención inmediata e inaplazable. Concepto objetivo.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🟡 Urgencia</div>
+<div class="def">Condición que requiere atención rápida pero sin peligro inminente para la vida. Concepto subjetivo. Atención en 24-48 horas.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🔍 Triaje</div>
+<div class="def">Proceso de priorización de la atención médica basado en la gravedad y la urgencia de cada paciente.</div>
+</div>
+<div class="glossary-item">
+<div class="term">⚖️ Ética distributiva</div>
+<div class="def">Proceso que busca optimizar los resultados positivos garantizando que los recursos más intensivos se destinen a quienes más los necesitan.</div>
+</div>
+</div>
+</div>
+
+<div class="nav-buttons">
+<button class="btn btn-secondary" onclick="showSection('welcome')">← Bienvenida</button>
+<button class="btn btn-primary" onclick="showSection('mod2')">Módulo 2: Historia →</button>
+</div>
+</section>
+
+<!-- MODULE 2 -->
+<section class="module-section" id="mod2">
+<div class="module-header">
+<h2><span>📜</span> Módulo 2: Origen y Evolución Histórica</h2>
+<p>Desde los campos de batalla hasta la medicina intensiva moderna</p>
+</div>
+
+<div class="content-card">
+<h3>Antecedentes Históricos</h3>
+<p>El concepto de agrupar a los pacientes más graves para una atención especializada tiene raíces que se remontan a la antigüedad, pero la formalización de lo que hoy conocemos como medicina intensiva es un fenómeno mucho más reciente.</p>
+
+<p>Los <strong>primeros antecedentes documentados</strong> se encuentran en el ámbito militar:</p>
+<ul>
+<li><strong>1799 - Campaña de Napoleón en Egipto:</strong> El cirujano del ejército, el barón <strong>Dominique Jean Larrey</strong>, organizó estaciones de atención para los heridos más graves cerca del campo de batalla. Fue una de las primeras aplicaciones del concepto de <strong>cuidados sucesivos y escalonados</strong>.</li>
+<li><strong>1854 - Guerra de Crimea:</strong> La enfermera <strong>Florence Nightingale</strong> observó que la agrupación de los soldados más seriamente heridos en un área separada optimizaba su atención y mejoraba sus tasas de supervivencia, sentando así las <strong>bases de la enfermería de cuidados intensivos</strong>.</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h3>El Catalizador Moderno: Las Epidemias de Poliomielitis</h3>
+<p>El verdadero catalizador para la creación de las UCI modernas no provino del campo de batalla, sino de una <strong>crisis de salud pública</strong>: las epidemias de poliomielitis que asolaron Estados Unidos y Europa en las décadas de <strong>1940 y 1950</strong>.</p>
+<p>La parálisis respiratoria que causaba la enfermedad hizo imperativa la concentración de pacientes en unidades de <strong>"respiración artificial"</strong> donde se pudiera aplicar ventilación manual o mecánica. Esta necesidad masiva impulsó el desarrollo de la <strong>tecnología de ventilación</strong> y el modelo organizativo de una unidad centralizada de atención.</p>
+</div>
+
+<div class="content-card">
+<h3>Cronología del Desarrollo de las UCI</h3>
+<div class="table-container">
+<table>
+<thead>
+<tr><th>Año</th><th>Hito Histórico</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>1922</strong></td><td>Walter Dandy, en el Hospital Johns Hopkins, agrupa a sus pacientes de neurocirugía en tres camas para vigilancia estrecha.</td></tr>
+<tr><td><strong>Década 1930</strong></td><td>En Alemania, se crean locales para el tratamiento de recién operados (salas de recuperación post-quirúrgicas).</td></tr>
+<tr><td><strong>1950</strong></td><td>Se crea una unidad de cuidados intensivos en Boston.</td></tr>
+<tr><td><strong>1951</strong></td><td>Dwight E. Harken organiza una unidad post-operatoria que se expande con la cirugía a corazón abierto.</td></tr>
+<tr><td><strong>1954</strong></td><td>Dr. Clemente Robles funda la primera UCI moderna en México (Instituto Nacional de Cardiología).</td></tr>
+<tr><td><strong>1958</strong></td><td>Dr. Peter Safar acuña formalmente el término "Unidad de Cuidados Intensivos" en Baltimore, EE.UU.</td></tr>
+<tr><td><strong>1961</strong></td><td>Profesora Mildred Stahlman establece la primera UCI para neonatos en la Universidad Vanderbilt.</td></tr>
+<tr><td><strong>1972</strong></td><td>Se crea la primera UCI en neonatología en Cuba.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Con el tiempo, la experiencia acumulada demostró que un manejo agresivo y centralizado podía salvar vidas, llevando a la transición de <strong>unidades polivalentes</strong> a las <strong>unidades especializadas</strong> que existen hoy en día, en respuesta a los avances tecnológicos y a las necesidades específicas de la población.</p>
+</div>
+
+<div class="content-card">
+<h3>📖 Glosario del Módulo 2</h3>
+<div class="glossary-grid">
+<div class="glossary-item">
+<div class="term">🪖 D.J. Larrey</div>
+<div class="def">Cirujano del ejército de Napoleón que organizó estaciones de atención para heridos graves en 1799, pionero de los cuidados escalonados.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🌙 Florence Nightingale</div>
+<div class="def">Enfermera que en la Guerra de Crimea (1854) sentó las bases de la enfermería de cuidados intensivos al agrupar soldados gravemente heridos.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🫁 Poliomielitis</div>
+<div class="def">Epidemias de los años 1940-1950 que catalizaron la creación de UCI por la necesidad de ventilación mecánica masiva.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🏷️ Peter Safar</div>
+<div class="def">Médico que en 1958 acuñó formalmente el término "Unidad de Cuidados Intensivos" en Baltimore.</div>
+</div>
+<div class="glossary-item">
+<div class="term">👶 Mildred Stahlman</div>
+<div class="def">Profesora que estableció la primera UCI neonatal en 1961 en la Universidad Vanderbilt, usando ventilador por primera vez en un bebé.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🏥 UCI Polivalente</div>
+<div class="def">Unidad que atendía tanto a pacientes quirúrgicos como no quirúrgicos, antecedente de las unidades especializadas actuales.</div>
+</div>
+</div>
+</div>
+
+<div class="nav-buttons">
+<button class="btn btn-secondary" onclick="showSection('mod1')">← Módulo 1</button>
+<button class="btn btn-primary" onclick="showSection('mod3')">Módulo 3: Clasificación →</button>
+</div>
+</section>
+
+<!-- MODULE 3 -->
+<section class="module-section" id="mod3">
+<div class="module-header">
+<h2><span>🏗️</span> Módulo 3: Clasificación y Tipos de UCI</h2>
+<p>Unidades polivalentes vs. especializadas: adaptándose a la complejidad</p>
+</div>
+
+<div class="content-card">
+<h3>Clasificación General de las UCI</h3>
+<p>Las Unidades de Cuidados Intensivos se clasifican principalmente en dos categorías: <strong>polivalentes</strong> y <strong>especializadas</strong>, diferenciadas por el tipo de pacientes que atienden.</p>
+<ul>
+<li><strong>UCI Polivalente:</strong> Atiende a todos los pacientes críticos. Es típica de hospitales medianos o pequeños.</li>
+<li><strong>UCI Especializada:</strong> Se enfoca en un tipo específico de patología o población. Los hospitales de gran envergadura pueden albergar múltiples unidades especializadas.</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h3>Tipos de UCI Especializadas</h3>
+
+<div class="table-container">
+<table>
+<thead>
+<tr><th>Tipo de UCI</th><th>Especialidad / Tipo de Paciente</th><th>Ejemplos de Condiciones</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cardiológicos o Coronarios</strong></td>
+<td>Pacientes con patologías cardíacas agudas</td>
+<td>Infarto con complicaciones, shock cardiogénico, arritmias complejas, angina inestable, aneurisma aórtico disecante</td>
+</tr>
+<tr>
+<td><strong>Quirúrgicos</strong></td>
+<td>Pacientes pre- y post-quirúrgicos</td>
+<td>Recuperación de cirugías mayores, necesidad de monitoreo y soporte ventilatorio intensivo</td>
+</tr>
+<tr>
+<td><strong>De Trauma</strong></td>
+<td>Pacientes con heridas graves por accidentes</td>
+<td>Traumatismo craneoencefálico, heridas por caídas o accidentes de tráfico</td>
+</tr>
+<tr>
+<td><strong>Neonatales</strong></td>
+<td>Recién nacidos, especialmente prematuros</td>
+<td>Bajo peso, defectos congénitos, dificultad respiratoria, hemorragia intraventricular, sepsis</td>
+</tr>
+<tr>
+<td><strong>Pediátricos</strong></td>
+<td>Niños con enfermedades o traumatismos graves</td>
+<td>Accidentes, asma grave, infecciones, afecciones cardíacas, convulsiones</td>
+</tr>
+<tr>
+<td><strong>Neurológicos</strong></td>
+<td>Pacientes con afecciones graves del sistema nervioso</td>
+<td>Hemorragia intracraneal, accidente cerebrovascular, estatus epiléptico, coma</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>El funcionamiento de estas unidades especializadas es posible gracias a un <strong>equipo multidisciplinar</strong> que incluye médicos intensivistas, anestesiólogos, personal de enfermería altamente cualificado, terapeutas respiratorios y físicos, y otros especialistas.</p>
+
+<p>Las UCI están dotadas de un arsenal de <strong>equipos de alta tecnología</strong> que permiten la monitorización y el soporte vital continuo, tales como:</p>
+<ul>
+<li>Monitores cardiorrespiratorios y de presión arterial</li>
+<li>Oxímetros de pulso</li>
+<li>Ventiladores mecánicos</li>
+<li>Bombas de infusión intravenosa para administrar medicación precisa</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h3>📖 Glosario del Módulo 3</h3>
+<div class="glossary-grid">
+<div class="glossary-item">
+<div class="term">❤️ UCI Coronaria</div>
+<div class="def">Dedicada a pacientes con complicaciones cardíacas agudas como infarto de miocardio, shock cardiogénico y arritmias complejas.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🔪 UCI Quirúrgica</div>
+<div class="def">Atiende pacientes en recuperación de cirugía mayor, requiriendo monitoreo hemodinámico y soporte ventilatorio.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🚑 UCI de Trauma</div>
+<div class="def">Proporciona atención a personas con heridas graves por accidentes, centrándose en TCE, hemorragias y disfunción orgánica.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🍼 UCI Neonatal (NICU)</div>
+<div class="def">Especializada en recién nacidos prematuros o con problemas complejos. Las unidades de Nivel III manejan casos extremadamente graves.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🧒 UCI Pediátrica</div>
+<div class="def">Dirigida a niños con complicaciones médicas como accidentes, asma grave, infecciones o afecciones cardíacas.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🧠 UCI Neurológica</div>
+<div class="def">Atiende pacientes con afecciones graves del sistema nervioso: hemorragia intracraneal, ACV, estatus epiléptico, coma.</div>
+</div>
+<div class="glossary-item">
+<div class="term">👥 Equipo Multidisciplinar</div>
+<div class="def">Integrado por intensivistas, anestesiólogos, enfermería cualificada, terapeutas respiratorios y físicos, entre otros especialistas.</div>
+</div>
+</div>
+</div>
+
+<div class="nav-buttons">
+<button class="btn btn-secondary" onclick="showSection('mod2')">← Módulo 2</button>
+<button class="btn btn-primary" onclick="showSection('mod4')">Módulo 4: Paciente Crítico →</button>
+</div>
+</section>
+
+<!-- MODULE 4 -->
+<section class="module-section" id="mod4">
+<div class="module-header">
+<h2><span>👤</span> Módulo 4: Criterios Funcionales y Perfil del Paciente Crítico</h2>
+<p>Criterios de ingreso, alta y la ética en la gestión de recursos</p>
+</div>
+
+<div class="content-card">
+<h3>Criterios Funcionales para una UCI</h3>
+
+<div class="info-callout">
+<span class="ic-icon">📍</span>
+<p><strong>Ubicación:</strong> La UCI estará situada en un hospital con servicios apropiados para asegurar la respuesta a las necesidades multidisciplinarias. El hospital debe tener servicios quirúrgicos, clínicos, diagnósticos y terapéuticos, asesores clínicos, cirujanos y radiólogos disponibles <strong>las 24 horas</strong>.</p>
+</div>
+
+<div class="info-callout">
+<span class="ic-icon">📐</span>
+<p><strong>Tamaño:</strong> La UCI debe tener un <strong>mínimo de 6 camas</strong> y el óptimo es de <strong>8-12 camas</strong>. En una UCI más grande se pueden crear subunidades funcionales con 6-8 camas que compartan los recursos administrativos y otros (almacenes, zonas de limpieza de material sucio, etc.).</p>
+</div>
+</div>
+
+<div class="content-card">
+<h3>Perfil del Paciente Crítico</h3>
+<p>El perfil de un paciente crítico se caracteriza por una <strong>situación fisiológica inestable</strong> y la necesidad de monitorización y tratamiento intensivo para restaurar la función de un sistema vital y prevenir el deterioro o la muerte.</p>
+<p>Los criterios para el ingreso en una UCI son estrictos y no se basan únicamente en la gravedad de la patología, sino en la <strong>"idoneidad clínica"</strong> del paciente. Esta idoneidad toma en cuenta:</p>
+<ul>
+<li>La severidad de la enfermedad</li>
+<li>La presencia de comorbilidades</li>
+<li>El potencial de recuperabilidad</li>
+<li>Los deseos del paciente o su familia</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h3>Criterios de Ingreso en UCI de Adultos</h3>
+<p>Las indicaciones de ingreso obedecen a un modelo de parámetros objetivos y a la valoración de la gravedad por parte del equipo médico, a menudo apoyada por escalas de puntuación como el <strong>NEWS (National Early Warning Score)</strong> o la <strong>Escala de Coma de Glasgow (GCS)</strong>.</p>
+
+<p>Los criterios se agrupan según el <strong>sistema orgánico afectado</strong>:</p>
+
+<ul>
+<li><strong>Sistema Cardiovascular:</strong> Infarto agudo de miocardio complicado, shock cardiogénico, paro cardíaco reanimado, arritmias complejas, insuficiencia cardíaca aguda con fallo respiratorio, necesidad de soporte hemodinámico y emergencias hipertensivas.</li>
+<li><strong>Sistema Respiratorio:</strong> Insuficiencia respiratoria aguda que requiere intubación o soporte ventilatorio, embolia pulmonar con inestabilidad hemodinámica y hemoptisis masiva.</li>
+<li><strong>Sistema Neurológico:</strong> Coma (metabólico, tóxico o anóxico), accidente vascular cerebral con deterioro de la conciencia, hemorragia intracraneal con riesgo de herniación y estatus epilépticos.</li>
+<li><strong>Otros Sistemas:</strong> Sepsis severa o shock séptico, disfunción multiorgánica, hemorragia digestiva masiva, pancreatitis aguda severa, cetoacidosis diabética con inestabilidad hemodinámica. Pacientes con traumatismo craneoencefálico, intoxicaciones graves con alteración de la conciencia, o donantes de órganos potenciales también son candidatos.</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h3>Criterios de Ingreso y Alta en UCI Pediátrica</h3>
+<p>En las UCI pediátricas, los criterios de ingreso son similares a los de adultos, pero adaptados a las particularidades infantiles. Incluyen situaciones como:</p>
+<ul>
+<li>Shock de cualquier etiología</li>
+<li>Estado post-reanimación cardiopulmonar</li>
+<li>Convulsiones que no responden al tratamiento</li>
+<li>Trauma craneal grave con signos de hipertensión intracraneal</li>
+</ul>
+
+<div class="highlight-box">
+<p><strong>Dimensión Ética:</strong> La decisión de ingreso incorpora un profundo componente ético y social. En un entorno de recursos finitos, el <strong>triaje en la UCI es un proceso dinámico de gestión de la escasez</strong>. Un paciente con una enfermedad incurable podría no ser admitido si su potencial de recuperabilidad es nulo, ya que su ingreso podría negar un recurso limitado a otro paciente con mayor potencial de supervivencia.</p>
+</div>
+
+<p><strong>Criterios de Alta:</strong> Un paciente puede ser dado de alta cuando sus parámetros hemodinámicos y respiratorios están estables, se ha controlado su estado neurológico y sus arritmias, y ya no requiere soporte ventilatorio ni monitorización invasiva. La retirada de los catéteres de monitoreo y la capacidad de la unidad de destino para manejar al paciente son factores clave en esta decisión.</p>
+</div>
+
+<div class="content-card">
+<h3>📖 Glosario del Módulo 4</h3>
+<div class="glossary-grid">
+<div class="glossary-item">
+<div class="term">🎯 Idoneidad Clínica</div>
+<div class="def">Valoración integral que considera severidad, comorbilidades, potencial de recuperabilidad y deseos del paciente/familia.</div>
+</div>
+<div class="glossary-item">
+<div class="term">📊 NEWS</div>
+<div class="def">National Early Warning Score: escala de puntuación para valorar la gravedad del paciente y apoyar la decisión de ingreso.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🧠 GCS</div>
+<div class="def">Glasgow Coma Scale: escala de coma de Glasgow para evaluar el nivel de conciencia y deterioro neurológico.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🦠 Sepsis Severa</div>
+<div class="def">Infección grave con disfunción orgánica, que puede evolucionar a shock séptico y disfunción multiorgánica.</div>
+</div>
+<div class="glossary-item">
+<div class="term">⚖️ Triaje en UCI</div>
+<div class="def">Proceso dinámico de gestión de la escasez que equilibra la necesidad del paciente con la capacidad de la unidad para generar resultados positivos.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🚪 Criterios de Alta</div>
+<div class="def">Resolución de la enfermedad aguda, estabilización hemodinámica y respiratoria, control neurológico, y retirada de soporte ventilatorio invasivo.</div>
+</div>
+</div>
+</div>
+
+<div class="nav-buttons">
+<button class="btn btn-secondary" onclick="showSection('mod3')">← Módulo 3</button>
+<button class="btn btn-primary" onclick="showSection('mod5')">Módulo 5: Ratios →</button>
+</div>
+</section>
+
+<!-- MODULE 5 -->
+<section class="module-section" id="mod5">
+<div class="module-header">
+<h2><span>💉</span> Módulo 5: Niveles de Atención y Ratio Enfermera/Paciente</h2>
+<p>Un pilar fundamental de la calidad y seguridad en la UCI</p>
+</div>
+
+<div class="content-card">
+<h3>Niveles de Atención en la UCI</h3>
+<p>Existen tres niveles de atención en función de sus requerimientos:</p>
+
+<div class="highlight-box">
+<p><strong>Nivel III (el más alto):</strong> Pacientes con insuficiencia multiorgánica (dos o más órganos) de carácter potencialmente mortal inmediato. Dependen de apoyo farmacológico y de dispositivos, tales como apoyo hemodinámico, asistencia respiratoria o tratamiento de reemplazo renal continuo.</p>
+</div>
+
+<div class="highlight-box" style="border-left-color: #F57C00; background: linear-gradient(135deg, #FFF8E1, #FFECB3);">
+<p><strong>Nivel II:</strong> Pacientes que necesitan monitorización y apoyo farmacológico y/o de dispositivos, para la insuficiencia de un solo sistema orgánico de carácter potencialmente mortal.</p>
+</div>
+
+<div class="highlight-box" style="border-left-color: #FFB74D; background: linear-gradient(135deg, #FFF3E0, #FFE0B2);">
+<p><strong>Nivel I (el más bajo):</strong> Pacientes con signos de disfunción orgánica que exigen control continuo y mínimo apoyo farmacológico o con dispositivos. Están en riesgo de sufrir una o más insuficiencias orgánicas agudas. Se incluyen también pacientes que se están recuperando de una o más insuficiencias orgánicas, pero que están muy inestables.</p>
+</div>
+</div>
+
+<div class="content-card">
+<h3>Ratio Enfermera/Paciente</h3>
+<p>El ratio de personal de enfermería por paciente es uno de los factores <strong>más críticos para la seguridad y la calidad de la atención en las UCI</strong>, ya que un ratio insuficiente se ha relacionado directamente con un <strong>aumento de la morbilidad y la mortalidad</strong> de los pacientes.</p>
+<p>La atención intensiva requiere una vigilancia constante, una capacidad de respuesta rápida y un manejo de múltiples intervenciones complejas que no puede ser garantizado con una sobrecarga de pacientes por enfermera.</p>
+
+<div class="table-container">
+<table>
+<thead>
+<tr><th>Nivel de Atención</th><th>Ratio Enfermera/Paciente</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Nivel III</strong> (más alto)</td><td><strong>1 enfermer@ / 1 paciente</strong></td></tr>
+<tr><td><strong>Nivel II</strong></td><td><strong>1 enfermer@ / 2 pacientes</strong></td></tr>
+<tr><td><strong>Nivel I</strong> (más bajo)</td><td><strong>1 enfermer@ / 3 pacientes</strong></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="content-card">
+<h3>Conclusiones y Perspectivas Futuras</h3>
+<p>La medicina intensiva ha recorrido un camino notable desde sus orígenes en los campos de batalla y las epidemias del siglo pasado hasta convertirse en una <strong>disciplina clínica esencial</strong>.</p>
+
+<p>Los puntos clave del curso:</p>
+<ul>
+<li>La <strong>distinción entre urgencia y emergencia</strong> constituye el pilar ético y logístico del triaje.</li>
+<li>La clasificación en <strong>polivalentes y especializadas</strong> demuestra la adaptabilidad de la medicina intensiva.</li>
+<li>Los <strong>criterios de ingreso</strong> subrayan la responsabilidad ética de los intensivistas en la gestión de la escasez.</li>
+<li>El <strong>desafío más acuciante</strong> que enfrenta la medicina intensiva actualmente es el déficit de personal cualificado, especialmente en enfermería. La brecha entre los ratios recomendados y la realidad asistencial pone de manifiesto una sobrecarga de trabajo que compromete la calidad y seguridad de los cuidados.</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h3>📖 Glosario del Módulo 5</h3>
+<div class="glossary-grid">
+<div class="glossary-item">
+<div class="term">🔴 Nivel III</div>
+<div class="def">Insuficiencia multiorgánica potencialmente mortal. Ratio 1:1. Requiere apoyo hemodinámico, respiratorio o reemplazo renal continuo.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🟠 Nivel II</div>
+<div class="def">Insuficiencia de un solo sistema orgánico. Ratio 1:2. Necesita monitorización y apoyo farmacológico/dispositivos.</div>
+</div>
+<div class="glossary-item">
+<div class="term">🟡 Nivel I</div>
+<div class="def">Disfunción orgánica con control continuo y mínimo apoyo. Ratio 1:3. Incluye pacientes en recuperación pero inestables.</div>
+</div>
+<div class="glossary-item">
+<div class="term">👩‍⚕️ Ratio E/P</div>
+<div class="def">Ratio enfermera/paciente: factor crítico para la seguridad. Un ratio insuficiente aumenta morbilidad y mortalidad.</div>
+</div>
+<div class="glossary-item">
+<div class="term">⚠️ Déficit de Enfermería</div>
+<div class="def">Desafío actual de la medicina intensiva: la brecha entre ratios recomendados y realidad compromete la calidad asistencial.</div>
+</div>
+</div>
+</div>
+
+<div class="nav-buttons">
+<button class="btn btn-secondary" onclick="showSection('mod4')">← Módulo 4</button>
+<button class="btn btn-primary" onclick="showSection('quiz')">📝 Autoevaluación →</button>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="module-section" id="quiz">
+<div class="quiz-container">
+<div id="quizIntro">
+<div class="quiz-header">
+<div style="font-size: 3rem; margin-bottom: 12px;">📝</div>
+<h2>Test de Autoevaluación</h2>
+<p>10 preguntas seleccionadas al azar de un banco de 15 preguntas.<br>Cada intento será diferente.</p>
+<button class="btn-start" onclick="startQuiz()" style="margin-top: 20px;">Iniciar Test →</button>
+</div>
+</div>
+
+<div id="quizQuestions" style="display: none;">
+<div class="quiz-header" style="padding: 20px;">
+<h2 style="font-size: 1.3rem;">Autoevaluación</h2>
+<p>Pregunta <span id="qCurrent">1</span> de <span id="qTotal">10</span> — Puntuación: <span id="qScore">0</span>/10</p>
+</div>
+<div id="questionArea"></div>
+<div class="nav-buttons">
+<button class="btn btn-secondary" id="btnNext" onclick="nextQuestion()" style="display: none;">Siguiente Pregunta →</button>
+</div>
+</div>
+
+<div id="quizResults" style="display: none;">
+<div class="quiz-results">
+<div id="resultsIcon" style="font-size: 4rem; margin-bottom: 12px;"></div>
+<h2 id="resultsTitle" style="font-size: 1.8rem; font-weight: 900; margin-bottom: 8px;"></h2>
+<div class="score-circle" id="scoreCircle">
+<span class="score-number" id="scoreNumber"></span>
+<span class="score-label">de 10</span>
+</div>
+<p id="resultsMessage" style="font-weight: 700; margin: 20px 0; font-size: 1.1rem;"></p>
+<button class="btn-start" onclick="startQuiz()">🔄 Repetir Test</button>
+<button class="btn btn-secondary" onclick="showSection('mod1')" style="margin-top: 12px;">📚 Repasar Contenido</button>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script>
+const totalSections = ['welcome', 'mod1', 'mod2', 'mod3', 'mod4', 'mod5', 'quiz'];
+let currentSectionIndex = 0;
+
+function showSection(sectionId) {
+document.querySelectorAll('.module-section').forEach(s => s.classList.remove('active'));
+document.getElementById(sectionId).classList.add('active');
+
+document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+const idx = totalSections.indexOf(sectionId);
+currentSectionIndex = idx;
+document.querySelectorAll('.nav-item')[idx]?.classList.add('active');
+
+const progress = ((idx + 1) / totalSections.length) * 100;
+document.getElementById('progressBar').style.width = progress + '%';
+
+const labels = ['Inicio', 'Módulo 1', 'Módulo 2', 'Módulo 3', 'Módulo 4', 'Módulo 5', 'Autoevaluación'];
+document.getElementById('progressText').textContent = labels[idx] || '';
+
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Question Bank - 15 questions
+const questionBank = [
+{
+q: "¿Qué característica define fundamentalmente a una EMERGENCIA médica?",
+opts: [
+"Requiere atención en un plazo de 24 a 48 horas",
+"Pone en riesgo inmediato la vida y requiere atención inaplazable",
+"Es un concepto subjetivo determinado por el paciente",
+"No necesita personal sanitario cualificado para su valoración"
+],
+correct: 1,
+explanation: "Una emergencia se define como una situación que pone en riesgo inmediato la vida de una persona o la función vital de un órgano, requiriendo atención inmediata e inaplazable."
+},
+{
+q: "¿Cómo se caracteriza una URGENCIA según la OMS?",
+opts: [
+"Es una situación de riesgo vital inminente que requiere atención inmediata",
+"Es un concepto objetivo que necesita valoración por personal sanitario cualificado",
+"Es la aparición inesperada de un problema de salud que genera necesidad inminente de atención, sin riesgo vital inmediato",
+"Requiere siempre atención en la sala de emergencias o directamente en la UCI"
+],
+correct: 2,
+explanation: "La OMS define la urgencia como la aparición fortuita o inesperada de un problema de salud que genera una consciencia o necesidad inminente de atención, sin presentar un peligro inminente para la vida."
+},
+{
+q: "¿Quién acuñó formalmente el término 'Unidad de Cuidados Intensivos'?",
+opts: [
+"Florence Nightingale en 1854",
+"Walter Dandy en 1922",
+"Dr. Peter Safar en 1958",
+"Dwight E. Harken en 1951"
+],
+correct: 2,
+explanation: "El término 'Unidad de Cuidados Intensivos' fue acuñado formalmente en 1958 por el Dr. Peter Safar en Baltimore, Estados Unidos."
+},
+{
+q: "¿Cuál fue el catalizador principal para la creación de las UCI modernas?",
+opts: [
+"La Guerra de Crimea",
+"La campaña de Napoleón en Egipto",
+"Las epidemias de poliomielitis de los años 1940 y 1950",
+"La cirugía a corazón abierto de los años 1950"
+],
+correct: 2,
+explanation: "El verdadero catalizador fueron las epidemias de poliomielitis que asolaron Estados Unidos y Europa en las décadas de 1940 y 1950, que hicieron imperativa la concentración de pacientes en unidades de respiración artificial."
+},
+{
+q: "¿Qué ratio enfermera/paciente se recomienda para el Nivel de atención III?",
+opts: [
+"1 enfermera / 3 pacientes",
+"1 enfermera / 1 paciente",
+"1 enfermera / 2 pacientes",
+"2 enfermeras / 1 paciente"
+],
+correct: 1,
+explanation: "Para el Nivel III (el más alto), que corresponde a pacientes con insuficiencia multiorgánica de carácter potencialmente mortal inmediato, el ratio recomendado es 1 enfermera por 1 paciente."
+},
+{
+q: "¿Cuál es el número óptimo de camas en una UCI según los criterios funcionales?",
+opts: [
+"4 a 6 camas",
+"6 a 8 camas",
+"8 a 12 camas",
+"15 a 20 camas"
+],
+correct: 2,
+explanation: "La UCI debe tener un mínimo de 6 camas y el óptimo es de 8 a 12 camas."
+},
+{
+q: "¿Qué tipo de UCI se especializa en pacientes con traumatismo craneoencefálico y heridas graves por accidentes?",
+opts: [
+"UCI Neurológica",
+"UCI de Trauma",
+"UCI Quirúrgica",
+"UCI Polivalente"
+],
+correct: 1,
+explanation: "La UCI de Trauma proporciona atención a personas que han sufrido heridas graves, caídas o accidentes, centrándose en el manejo del traumatismo craneoencefálico, hemorragias y disfunción orgánica."
+},
+{
+q: "La distinción entre urgencia y emergencia constituye la base de un proceso conocido como:",
+opts: [
+"Idoneidad clínica",
+"Diagnóstico diferencial",
+"Triaje",
+"Monitorización hemodinámica"
+],
+correct: 2,
+explanation: "La distinción entre urgencia y emergencia es la base de la priorización de la atención médica, un proceso conocido como triaje."
+},
+{
+q: "¿Qué escala se utiliza junto con la Escala de Coma de Glasgow para valorar la gravedad del paciente y apoyar la decisión de ingreso?",
+opts: [
+"Escala de Apgar",
+"Índice de Barthel",
+"NEWS (National Early Warning Score)",
+"Escala de Norton"
+],
+correct: 2,
+explanation: "Las indicaciones de ingreso se apoyan en escalas de puntuación como el NEWS (National Early Warning Score) o la Escala de Coma de Glasgow (GCS)."
+},
+{
+q: "¿En qué año se estableció la primera UCI para neonatos por la profesora Mildred Stahlman?",
+opts: [
+"1954",
+"1958",
+"1961",
+"1972"
+],
+correct: 2,
+explanation: "En 1961, la profesora Mildred Stahlman estableció la primera UCI para neonatos en la Universidad Vanderbilt, utilizando un ventilador por primera vez para asistir a un bebé con dificultades respiratorias."
+},
+{
+q: "¿Qué caracteriza a un paciente de Nivel de atención II?",
+opts: [
+"Insuficiencia multiorgánica con riesgo mortal inmediato",
+"Insuficiencia de un solo sistema orgánico de carácter potencialmente mortal",
+"Signos de disfunción orgánica con mínimo apoyo farmacológico",
+"Recuperación completa sin necesidad de monitorización"
+],
+correct: 1,
+explanation: "El Nivel II es para pacientes que necesitan monitorización y apoyo farmacológico y/o de dispositivos para la insuficiencia de un solo sistema orgánico de carácter potencialmente mortal."
+},
+{
+q: "¿Cuál de las siguientes condiciones NO sería un criterio típico de ingreso en UCI de adultos?",
+opts: [
+"Shock cardiogénico",
+"Sepsis severa",
+"Torcedura de tobillo sin complicaciones",
+"Coma metabólico"
+],
+correct: 2,
+explanation: "Una torcedura de tobillo sin complicaciones es un ejemplo de urgencia, no de emergencia, y no requiere ingreso en UCI. Los otros son criterios claros de ingreso."
+},
+{
+q: "¿Quién sentó las bases de la enfermería de cuidados intensivos durante la Guerra de Crimea?",
+opts: [
+"Peter Safar",
+"Florence Nightingale",
+"Dominique Jean Larrey",
+"Mildred Stahlman"
+],
+correct: 1,
+explanation: "Florence Nightingale, durante la Guerra de Crimea en 1854, observó que la agrupación de los soldados más seriamente heridos en un área separada optimizaba su atención, sentando las bases de la enfermería de cuidados intensivos."
+},
+{
+q: "¿Cuál es la principal consecuencia documentada de un ratio insuficiente de enfermería en la UCI?",
+opts: [
+"Disminución de los costes hospitalarios",
+"Aumento de la morbilidad y la mortalidad de los pacientes",
+"Mayor satisfacción del personal médico",
+"Reducción del tiempo de estancia en la UCI"
+],
+correct: 1,
+explanation: "Un ratio insuficiente de enfermería se ha relacionado directamente con un aumento de la morbilidad y la mortalidad de los pacientes, ya que la atención intensiva requiere vigilancia constante y manejo de múltiples intervenciones complejas."
+},
+{
+q: "¿Qué dimensión ética está presente en la decisión de ingreso en la UCI en un entorno de recursos finitos?",
+opts: [
+"La autonomía del paciente para elegir su tratamiento",
+"El triaje como proceso dinámico de gestión de la escasez",
+"La obligación de admitir a todos los pacientes que lo soliciten",
+"La priorización basada exclusivamente en la edad del paciente"
+],
+correct: 1,
+explanation: "En un entorno de recursos finitos, el triaje en la UCI es un proceso dinámico de gestión de la escasez. Un paciente con enfermedad incurable podría no ser admitido si su potencial de recuperabilidad es nulo, para no negar el recurso a otro con mayor potencial de supervivencia."
+}
+];
+
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+function shuffleArray(arr) {
+const a = [...arr];
+for (let i = a.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[a[i], a[j]] = [a[j], a[i]];
+}
+return a;
+}
+
+function startQuiz() {
+currentQuestions = shuffleArray(questionBank).slice(0, 10).map(q => {
+const correctAnswer = q.opts[q.correct];
+const shuffledOpts = shuffleArray(q.opts);
+const newCorrect = shuffledOpts.indexOf(correctAnswer);
+return {
+q: q.q,
+opts: shuffledOpts,
+correct: newCorrect,
+explanation: q.explanation
+};
+});
+currentIndex = 0;
+score = 0;
+answered = false;
+
+document.getElementById('quizIntro').style.display = 'none';
+document.getElementById('quizResults').style.display = 'none';
+document.getElementById('quizQuestions').style.display = 'block';
+document.getElementById('qTotal').textContent = currentQuestions.length;
+
+renderQuestion();
+}
+
+function renderQuestion() {
+answered = false;
+const q = currentQuestions[currentIndex];
+document.getElementById('qCurrent').textContent = currentIndex + 1;
+document.getElementById('qScore').textContent = score;
+document.getElementById('btnNext').style.display = 'none';
+
+const letters = ['A', 'B', 'C', 'D'];
+let html = `
+<div class="question-card">
+<span class="question-number">Pregunta ${currentIndex + 1} de ${currentQuestions.length}</span>
+<div class="question-text">${q.q}</div>
+<div class="options-list" id="optionsList">
+`;
+
+q.opts.forEach((opt, i) => {
+html += `
+<button class="option-btn" onclick="selectAnswer(${i})" id="opt${i}">
+<span class="option-letter">${letters[i]}</span>
+<span>${opt}</span>
+</button>
+`;
+});
+
+html += `</div>
+<div class="feedback" id="feedback"></div>
+</div>`;
+
+document.getElementById('questionArea').innerHTML = html;
+}
+
+function selectAnswer(idx) {
+if (answered) return;
+answered = true;
+
+const q = currentQuestions[currentIndex];
+const isCorrect = idx === q.correct;
+
+if (isCorrect) {
+score++;
+document.getElementById(`opt${idx}`).classList.add('selected-correct');
+} else {
+document.getElementById(`opt${idx}`).classList.add('selected-wrong');
+document.getElementById(`opt${q.correct}`).classList.add('show-correct');
+}
+
+document.querySelectorAll('.option-btn').forEach(btn => btn.classList.add('disabled'));
+
+const fb = document.getElementById('feedback');
+if (isCorrect) {
+fb.className = 'feedback correct';
+fb.innerHTML = `✅ <strong>¡Correcto!</strong> ${q.explanation}`;
+} else {
+fb.className = 'feedback wrong';
+fb.innerHTML = `❌ <strong>Incorrecto.</strong> ${q.explanation}`;
+}
+
+document.getElementById('qScore').textContent = score;
+document.getElementById('btnNext').style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+currentIndex++;
+if (currentIndex >= currentQuestions.length) {
+showResults();
+} else {
+renderQuestion();
+}
+}
+
+function showResults() {
+document.getElementById('quizQuestions').style.display = 'none';
+document.getElementById('quizResults').style.display = 'block';
+
+const pct = (score / currentQuestions.length) * 100;
+document.getElementById('scoreNumber').textContent = score;
+
+const circle = document.getElementById('scoreCircle');
+circle.className = 'score-circle';
+
+if (pct >= 80) {
+circle.classList.add('high');
+document.getElementById('resultsIcon').textContent = '🏆';
+document.getElementById('resultsTitle').textContent = '¡Excelente resultado!';
+document.getElementById('resultsMessage').textContent = 'Has demostrado un dominio sobresaliente de los contenidos del curso.';
+} else if (pct >= 60) {
+circle.classList.add('medium');
+document.getElementById('resultsIcon').textContent = '👍';
+document.getElementById('resultsTitle').textContent = '¡Buen trabajo!';
+document.getElementById('resultsMessage').textContent = 'Has aprobado, pero te recomendamos repasar algunos módulos para reforzar tus conocimientos.';
+} else {
+circle.classList.add('low');
+document.getElementById('resultsIcon').textContent = '📚';
+document.getElementById('resultsTitle').textContent = 'Necesitas repasar';
+document.getElementById('resultsMessage').textContent = 'Te recomendamos revisar los módulos del curso y volver a intentar el test.';
+}
+}
+
+function toggleMobileMenu() {
+const sb = document.getElementById('sidebar');
+sb.style.display = sb.style.display === 'block' ? 'none' : 'block';
+}
+
+showSection('welcome');
+</script>
+</body>
+</html>
+
